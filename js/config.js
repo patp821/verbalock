@@ -1,5 +1,5 @@
 /**
- * Single configuration file for going live with VerbaLock Pro ($29 one-time).
+ * Single configuration file for going live with VoiceKeep Pro ($29 one-time).
  *
  * Leave these blank while testing locally to use the clearly labeled
  * Preview Checkout flow. Once your Paddle account and Cloudflare Worker are
@@ -16,10 +16,10 @@ export const BILLING_CONFIG = {
   paddlePriceId: '',
 
   // Deployed Cloudflare Worker URL (no trailing slash)
-  // Example: 'https://verbalock-billing.yourname.workers.dev'
+  // Example: 'https://voicekeep-billing.yourname.workers.dev'
   apiBaseUrl: '',
 
-  // Optional hosted URL of your VerbaLock web studio (used by extension)
+  // Optional hosted URL of your VoiceKeep web studio (used by extension)
   hostedStudioUrl: 'https://patp821.github.io/verbalock/',
 
   // Display price shown inside the UI (Paddle automatically shows local currency & tax at checkout)

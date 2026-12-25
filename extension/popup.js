@@ -106,7 +106,7 @@ function stopDictation() {
 function startDictation() {
   const Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!Ctor) {
-    els.status.textContent = 'SpeechRecognition unavailable here. Open the VerbaLock web studio for local Whisper.';
+    els.status.textContent = 'SpeechRecognition unavailable here. Open the VoiceKeep web studio for local Whisper.';
     return;
   }
   const current = activeLang();
@@ -180,7 +180,7 @@ async function insertIntoActiveTab() {
     });
     const [{ result }] = await chrome.scripting.executeScript({
       target: { tabId: tab.id },
-      func: (payload) => window.__verbalockInsertText?.(payload),
+      func: (payload) => window.__voicekeepInsertText?.(payload),
       args: [text]
     });
 

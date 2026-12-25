@@ -1,8 +1,8 @@
 /**
- * Injected on demand by VerbaLock popup to insert locked-language text
+ * Injected on demand by VoiceKeep popup to insert locked-language text
  * at the currently focused input, textarea, or contenteditable field.
  */
-window.__verbalockInsertText = (text) => {
+window.__voicekeepInsertText = (text) => {
   const value = String(text || '');
   if (!value) return { ok: false, reason: 'empty' };
 

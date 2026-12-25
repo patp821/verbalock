@@ -1,4 +1,4 @@
-# VerbaLock Launch Guide (Cheapest + Easiest Buyer Experience)
+# VoiceKeep Launch Guide (Cheapest + Easiest Buyer Experience)
 
 Total upfront cost: **\$5 one-time** (Chrome Web Store developer registration). Ongoing cost: **\$0/month**.
 
@@ -12,7 +12,7 @@ Before publishing, replace the placeholder email inside `privacy.html` and set `
 
 ## 2. Set Up Paddle Billing (\$0/month, 5% + \$0.50 per sale)
 1. Create a **Paddle** account (handles Apple Pay, Google Pay, PayPal, cards, global currencies, sales tax/VAT automatically).
-2. Create one Product: **VerbaLock Pro Lifetime** — **\$29 one-time**.
+2. Create one Product: **VoiceKeep Pro Lifetime** — **\$29 one-time**.
 3. Copy:
    - Your **Client-side token** (`Developer Tools → Authentication`)
    - Your **Price ID** (`pri_...`)
@@ -32,7 +32,7 @@ npx wrangler secret put PADDLE_API_KEY          # optional (for instant pre-webh
 npx wrangler deploy
 ```
 In **Paddle → Events → Notifications**, add a new destination:
-- URL: `https://verbalock-billing.<your-subdomain>.workers.dev/webhook/paddle`
+- URL: `https://voicekeep-billing.<your-subdomain>.workers.dev/webhook/paddle`
 - Events: `transaction.completed`, `adjustment.created`, `adjustment.updated`
 
 Copy the Worker URL, your Paddle client token, and your Price ID into `js/config.js`.
@@ -40,15 +40,15 @@ Copy the Worker URL, your Paddle client token, and your Price ID into `js/config
 ## 4. Publish the Chrome Extension (\$5 once) & Edge (\$0)
 1. Update `STUDIO_URL` in `extension/popup.js` and re-zip:
    ```bash
-   cd /home/antigravity/verbalock/extension && zip -r ../verbalock-extension.zip .
+   cd /home/antigravity/verbalock/extension && zip -r ../voicekeep-extension.zip .
    ```
 2. Turn on **2-Step Verification** on your Google account.
 3. Pay the **\$5 one-time** registration fee in the Chrome Web Store Developer Dashboard.
-4. Upload `verbalock-extension.zip`, paste your `privacy.html` URL, and disclose that the extension is free with an optional **\$29 one-time Pro upgrade**.
+4. Upload `voicekeep-extension.zip`, paste your `privacy.html` URL, and disclose that the extension is free with an optional **\$29 one-time Pro upgrade**.
 5. Upload the exact same `.zip` to **Microsoft Edge Add-ons (\$0)**.
 
 ## Suggested Store Listing Copy
-- **Name:** `VerbaLock — Language-Locked Dictation`
+- **Name:** `VoiceKeep — Language-Locked Dictation`
 - **Short description:** `Stop auto-detect from switching your language. Lock 2 favorite languages, swap with Alt+Shift+L, format locally, and insert into any text box.`
 - **Screenshot ideas (3–4):**
   1. Slovak `sk-SK` locked + Clean Email formatting (`Dobrý deň, ... S pozdravom,`)

@@ -30,14 +30,14 @@ import {
 } from './billing.js';
 
 const STORAGE_KEYS = {
-  slotA: 'verbalock_slot_a_v2',
-  slotB: 'verbalock_slot_b_v2',
-  slotBPicked: 'verbalock_slot_b_picked_v2',
-  activeSlot: 'verbalock_active_slot_v2',
-  engine: 'verbalock_engine',
-  mode: 'verbalock_mode',
-  dictionary: 'verbalock_dictionary',
-  stripFillers: 'verbalock_strip_fillers'
+  slotA: 'voicekeep_slot_a_v2',
+  slotB: 'voicekeep_slot_b_v2',
+  slotBPicked: 'voicekeep_slot_b_picked_v2',
+  activeSlot: 'voicekeep_active_slot_v2',
+  engine: 'voicekeep_engine',
+  mode: 'voicekeep_mode',
+  dictionary: 'voicekeep_dictionary',
+  stripFillers: 'voicekeep_strip_fillers'
 };
 
 const whisperEngine = new LocalWhisperEngine();
@@ -841,7 +841,7 @@ async function renderVault() {
       const btnDownload = document.createElement('a');
       btnDownload.className = 'btn-ghost';
       btnDownload.href = blobUrl;
-      btnDownload.download = `verbalock-${rec.langCode}-${rec.id}.webm`;
+      btnDownload.download = `voicekeep-${rec.langCode}-${rec.id}.webm`;
       btnDownload.textContent = 'Download audio';
       btnDownload.style.textDecoration = 'none';
       btns.appendChild(btnDownload);
@@ -890,10 +890,10 @@ function loadFormattingSample() {
   const active = getActiveLanguage();
   if (active.bcp47.startsWith('sk')) {
     state.rawTranscript =
-      'dobrý deň, chcel som len potvrdiť, že verba lock drží slovenčinu pevne zamknutú a neprepína ju na angličtinu. um toto je lokálny prepis cez whisper bez posielania nahrávok do cloudu. môžeme poslať novú verziu api key kolegom zajtra ráno';
+      'dobrý deň, chcel som len potvrdiť, že voice keep drží slovenčinu pevne zamknutú a neprepína ju na angličtinu. um toto je lokálny prepis cez whisper bez posielania nahrávok do cloudu. môžeme poslať novú verziu api key kolegom zajtra ráno';
   } else {
     state.rawTranscript =
-      'hi, um I wanted to test how verba lock keeps my language locked without guessing. uh everything runs locally with whisper so private client notes stay on this machine. let us send the updated api key and demo link before friday afternoon';
+      'hi, um I wanted to test how voice keep keeps my language locked without guessing. uh everything runs locally with whisper so private client notes stay on this machine. let us send the updated api key and demo link before friday afternoon';
   }
   applyCurrentFormat();
   setStatus(`Loaded sample ${active.label} transcript to test local formatting & Custom Dictionary (no mic needed).`, 'success');
@@ -1070,13 +1070,13 @@ function bindEvents() {
   els.btnDownloadTxt.addEventListener('click', () => {
     const text = els.transcriptOutput.value;
     if (!text.trim()) return showToast('Nothing to export yet');
-    downloadFile(`verbalock-${getActiveLanguage().bcp47}.txt`, text, 'text/plain;charset=utf-8');
+    downloadFile(`voicekeep-${getActiveLanguage().bcp47}.txt`, text, 'text/plain;charset=utf-8');
   });
 
   els.btnDownloadMd.addEventListener('click', () => {
     const text = els.transcriptOutput.value;
     if (!text.trim()) return showToast('Nothing to export yet');
-    downloadFile(`verbalock-${getActiveLanguage().bcp47}.md`, text, 'text/markdown;charset=utf-8');
+    downloadFile(`voicekeep-${getActiveLanguage().bcp47}.md`, text, 'text/markdown;charset=utf-8');
   });
 
   els.btnClearVault.addEventListener('click', async () => {
@@ -1244,8 +1244,8 @@ async function handleBatchExport() {
     return `## ${i + 1}. ${rec.langCode} — ${stamp}\n\n${body}`;
   });
   downloadFile(
-    `verbalock-vault-export-${new Date().toISOString().slice(0, 10)}.md`,
-    `# VerbaLock Vault Export\n\n${sections.join('\n\n---\n\n')}\n`,
+    `voicekeep-vault-export-${new Date().toISOString().slice(0, 10)}.md`,
+    `# VoiceKeep Vault Export\n\n${sections.join('\n\n---\n\n')}\n`,
     'text/markdown;charset=utf-8'
   );
   showToast(`Exported ${records.length} vault entries`);

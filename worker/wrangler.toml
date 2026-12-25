@@ -1,4 +1,4 @@
-name = "verbalock-billing"
+name = "voicekeep-billing"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 

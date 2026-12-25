@@ -1,12 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "VerbaLock — Language-Locked Dictation",
+  "name": "VoiceKeep — Language-Locked Dictation",
   "version": "0.1.0",
   "description": "Hard language-locked, local-first dictation with 2-slot bilingual swap and one-click text injection into any web field.",
   "permissions": ["activeTab", "scripting", "storage"],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "VerbaLock Dictation",
+    "default_title": "VoiceKeep Dictation",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",
@@ -26,7 +26,7 @@
       "suggested_key": {
         "default": "Alt+Shift+D"
       },
-      "description": "Open VerbaLock dictation popup"
+      "description": "Open VoiceKeep dictation popup"
     },
     "swap-language": {
       "suggested_key": {

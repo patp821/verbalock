@@ -1,5 +1,5 @@
 /**
- * VerbaLock supported languages with explicit BCP-47 lock codes
+ * VoiceKeep supported languages with explicit BCP-47 lock codes
  * and Whisper language identifiers so auto-detect never hijacks output.
  */
 export const LANGUAGES = [

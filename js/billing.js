@@ -1,6 +1,6 @@
 import { BILLING_CONFIG, isLiveBillingConfigured } from './config.js';
 
-const PRO_STORAGE_KEY = 'verbalock_pro_state_v1';
+const PRO_STORAGE_KEY = 'voicekeep_pro_state_v1';
 const PADDLE_SCRIPT_URL = 'https://cdn.paddle.com/paddle/v2/paddle.js';
 
 let paddlePromise = null;

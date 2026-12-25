@@ -4,7 +4,7 @@
  * never lose spoken audio or transcripts.
  */
 
-const DB_NAME = 'verbalock_vault_v1';
+const DB_NAME = 'voicekeep_vault_v1';
 const DB_VERSION = 1;
 const STORE_NAME = 'recordings';
 
