@@ -1,0 +1,20 @@
+name = "verbalock-billing"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Comma-separated allowed origins (your deployed web studio + chrome-extension://YOUR_EXT_ID)
+ALLOWED_ORIGINS = "*"
+PADDLE_ENVIRONMENT = "sandbox"
+
+# Bind a Cloudflare KV namespace created with:
+#   npx wrangler kv namespace create PRO_LICENSES
+# Then paste its id below:
+# [[kv_namespaces]]
+# binding = "PRO_LICENSES"
+# id = "YOUR_KV_NAMESPACE_ID"
+
+# Set these secrets using `npx wrangler secret put <NAME>`:
+#   PADDLE_WEBHOOK_SECRET   (starts with pdl_ntfset_)
+#   PADDLE_API_KEY          (optional, used for instant check-transaction fallback)
+#   TOKEN_SIGNING_SECRET    (any random 32+ char string)

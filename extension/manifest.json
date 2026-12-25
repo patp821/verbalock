@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "VerbaLock — Language-Locked Dictation",
+  "version": "0.1.0",
+  "description": "Hard language-locked, local-first dictation with 2-slot bilingual swap and one-click text injection into any web field.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "VerbaLock Dictation",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
+      "description": "Open VerbaLock dictation popup"
+    },
+    "swap-language": {
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      },
+      "description": "Swap locked language between Slot A and Slot B"
+    }
+  }
+}

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VerbaLock — Language-Locked, Local-First Dictation</title>
+  <meta
+    name="description"
+    content="Dictate in your exact language without auto-detect switching. 100% local on-device Whisper transcription, zero-lost-audio vault, and instant formatting modes."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161513'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f6f4ef' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23d94126'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="VerbaLock home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">VerbaLock</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#studio">Studio</a>
+        <a href="#vault-section">Vault</a>
+        <a href="#why-better">Why Better</a>
+        <a href="#extension">Extension</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-status" id="header-privacy-status" title="All audio recordings and formatting stay inside this browser">
+          <span class="status-dot local" aria-hidden="true"></span>
+          <span class="mono">ON-DEVICE</span>
+        </div>
+        <button type="button" class="btn-pro-nav" id="btn-open-pro">Unlock Pro</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="studio-section" id="studio">
+      <div class="container">
+        <div class="hero-copy">
+          <h1>Dictate in your language.<br />Not the one it guesses.</h1>
+          <p class="hero-sub">
+            Built directly from 2–3 star dictation complaints: hard language lock, a zero-lost-audio local vault,
+            and on-device Whisper transcription with no subscription wall.
+          </p>
+        </div>
+
+        <div class="instrument" id="dictation-instrument" aria-label="VerbaLock dictation studio">
+          <!-- Row 1: Hard Language Lock & Bilingual Swap -->
+          <div class="instrument-bar">
+            <div class="lang-lock-group">
+              <div class="lang-slot" data-slot="a" id="lang-slot-a">
+                <button type="button" class="slot-activate active" id="btn-select-slot-a" aria-pressed="true">
+                  <span class="slot-key mono">A</span>
+                  <span class="slot-label" id="slot-a-label">Slovak</span>
+                  <span class="slot-code mono" id="slot-a-code">sk-SK</span>
+                </button>
+                <select class="slot-select" id="select-lang-a" aria-label="Primary locked language"></select>
+              </div>
+
+              <button
+                type="button"
+                class="btn-swap"
+                id="btn-swap-lang"
+                title="Swap active language (Alt+L)"
+                aria-label="Swap active language between slot A and slot B"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 2l4 4-4 4" />
+                  <path d="M3 11v-1a4 4 0 0 1 4-4h14" />
+                  <path d="M7 22l-4-4 4-4" />
+                  <path d="M21 13v1a4 4 0 0 1-4 4H3" />
+                </svg>
+                <span class="swap-hint mono">Alt+L</span>
+              </button>
+
+              <div class="lang-slot" data-slot="b" id="lang-slot-b">
+                <button type="button" class="slot-activate" id="btn-select-slot-b" aria-pressed="false">
+                  <span class="slot-key mono">B</span>
+                  <span class="slot-label" id="slot-b-label">English (US)</span>
+                  <span class="slot-code mono" id="slot-b-code">en-US</span>
+                </button>
+                <select class="slot-select" id="select-lang-b" aria-label="Secondary locked language"></select>
+              </div>
+            </div>
+
+            <div class="lock-indicator" id="lock-indicator">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <span class="mono" id="lock-indicator-text">LOCKED: sk-SK</span>
+            </div>
+          </div>
+
+          <!-- Row 2: Engine Choice (Honest privacy distinction) -->
+          <div class="engine-bar">
+            <div class="segmented" role="tablist" aria-label="Transcription engine">
+              <button
+                type="button"
+                role="tab"
+                class="seg-btn active"
+                id="engine-whisper"
+                aria-selected="true"
+                data-engine="whisper"
+              >
+                Local Whisper <span class="seg-tag mono">100% ON-DEVICE</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="seg-btn"
+                id="engine-browser"
+                aria-selected="false"
+                data-engine="browser"
+              >
+                Browser Live <span class="seg-tag mono">INSTANT</span>
+              </button>
+            </div>
+
+            <div class="engine-controls" id="whisper-controls">
+              <select id="whisper-model-select" class="compact-select mono" aria-label="Local Whisper model size">
+                <option value="onnx-community/whisper-tiny">whisper-tiny · ~40 MB (fast)</option>
+                <option value="onnx-community/whisper-base">whisper-base · ~75 MB (accurate)</option>
+              </select>
+              <button type="button" class="btn-secondary" id="btn-load-model">
+                Load model locally
+              </button>
+            </div>
+
+            <p class="engine-note" id="engine-note">
+              Audio stays strictly on your device. Cached once in your browser after first load.
+            </p>
+          </div>
+
+          <div class="progress-track" id="model-progress-wrap" hidden>
+            <div class="progress-fill" id="model-progress-fill"></div>
+            <span class="progress-label mono" id="model-progress-label">Preparing local model…</span>
+          </div>
+
+          <!-- Row 3: Live Control Deck + Waveform -->
+          <div class="control-deck">
+            <div class="rec-actions">
+              <button type="button" class="btn-record" id="btn-record" aria-pressed="false">
+                <span class="rec-core" aria-hidden="true"></span>
+                <span id="btn-record-label">Start Dictation</span>
+              </button>
+
+              <button type="button" class="btn-hold" id="btn-hold-talk" title="Press and hold mouse or Spacebar to dictate">
+                <span class="mono">Hold Space</span>
+                <span class="hold-sub">to talk</span>
+              </button>
+
+              <label class="btn-upload" for="audio-file-input" title="Transcribe any local audio file">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <span>Import audio</span>
+                <input type="file" id="audio-file-input" accept="audio/*" hidden />
+              </label>
+            </div>
+
+            <div class="waveform-shell">
+              <canvas id="waveform-canvas" width="460" height="56" aria-label="Live microphone waveform"></canvas>
+              <div class="telemetry mono">
+                <span id="rec-timer">00:00</span>
+                <span class="sep">/</span>
+                <span id="rec-bytes">0 KB local</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="status-line" id="status-banner" role="status" aria-live="polite">
+            <span id="status-message">Ready. Press Start, hold Space, or import an audio file.</span>
+          </div>
+
+          <!-- Row 4: Transcript Paper Sheet -->
+          <div class="sheet">
+            <div class="sheet-toolbar">
+              <div class="mode-pills" role="group" aria-label="Local formatting mode">
+                <button type="button" class="mode-btn active" data-mode="raw" id="mode-raw">Raw</button>
+                <button type="button" class="mode-btn" data-mode="email" id="mode-email">Clean Email</button>
+                <button type="button" class="mode-btn" data-mode="bullets" id="mode-bullets">Bullet Notes</button>
+                <button type="button" class="mode-btn" data-mode="prompt" id="mode-prompt">AI Prompt</button>
+              </div>
+
+              <div class="sheet-actions">
+                <button type="button" class="btn-ghost" id="btn-toggle-dict" aria-expanded="false" aria-controls="dict-drawer">
+                  Dictionary (<span id="dict-count">5</span>)
+                </button>
+                <button type="button" class="btn-ghost" id="btn-load-sample">
+                  Try sample
+                </button>
+                <button type="button" class="btn-ghost" id="btn-clear-text">Clear</button>
+              </div>
+            </div>
+
+            <!-- Inline Custom Dictionary Drawer -->
+            <div class="dict-drawer" id="dict-drawer" hidden>
+              <div class="dict-header">
+                <p class="dict-title">
+                  Custom Jargon Dictionary <span class="mono">· applied 100% locally</span>
+                </p>
+                <label class="toggle-inline">
+                  <input type="checkbox" id="toggle-fillers" checked />
+                  <span>Strip filler words (um, uh, er)</span>
+                </label>
+              </div>
+              <form class="dict-form" id="dict-form">
+                <input type="text" id="dict-from" placeholder="Heard as (e.g. kurosh)" required />
+                <span class="dict-arrow" aria-hidden="true">→</span>
+                <input type="text" id="dict-to" placeholder="Replace with (e.g. Kourosh)" required />
+                <button type="submit" class="btn-secondary">Add term</button>
+              </form>
+              <div class="dict-list" id="dict-list"></div>
+            </div>
+
+            <div class="editor-wrap">
+              <textarea
+                id="transcript-output"
+                class="transcript-editor"
+                rows="8"
+                placeholder="Your locked-language transcript appears here. Edit freely, switch formatting modes above, or copy straight to any app."
+                aria-label="Transcript output"
+              ></textarea>
+              <div class="interim-bar mono" id="interim-bar" hidden>
+                <span class="interim-tag">LIVE</span>
+                <span id="interim-text"></span>
+              </div>
+            </div>
+
+            <div class="sheet-footer">
+              <div class="meta-stats mono">
+                <span id="word-count">0 words</span>
+                <span class="sep">·</span>
+                <span id="active-mode-hint">Minimal cleanup, exact words.</span>
+              </div>
+              <div class="export-actions">
+                <button type="button" class="btn-ghost" id="btn-download-txt">Export .txt</button>
+                <button type="button" class="btn-ghost" id="btn-download-md">Export .md</button>
+                <button type="button" class="btn-primary" id="btn-copy-text">
+                  Copy text
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local Audio Safety Vault -->
+    <section class="vault-section" id="vault-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Zero-Lost-Audio Vault</h2>
+            <p class="section-sub">
+              Every dictation is buffered in your browser's local IndexedDB before transcription finishes.
+              If a recording is long or your Wi-Fi drops, replay it, download the audio, or re-transcribe in another locked language.
+            </p>
+          </div>
+          <div class="vault-head-actions">
+            <span class="mono vault-badge" id="vault-summary">0 saved locally</span>
+            <button type="button" class="btn-secondary" id="btn-batch-export">Batch export .md</button>
+            <button type="button" class="btn-ghost" id="btn-clear-vault">Clear vault</button>
+          </div>
+        </div>
+
+        <div class="vault-list" id="vault-list">
+          <div class="vault-empty">
+            <p>No local recordings saved yet. Record or import an audio clip above—it will stay right here even after a refresh.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Tear-Down Section -->
+    <section class="editorial-section" id="why-better">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Built from real 2–3 star complaints</h2>
+            <p class="section-sub">
+              Every decision in VerbaLock fixes a specific frustration pulled from public reviews of Voicy, Wispr Flow, and cloud dictation apps.
+            </p>
+          </div>
+        </div>
+
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Common Failure</th>
+                <th>What Users Reported</th>
+                <th>How VerbaLock Fixes It</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Auto-detect roulette</strong></td>
+                <td>Dictating in Slovak or another non-English language randomly outputs English text.</td>
+                <td>Explicit BCP-47 / Whisper language lock with 2-slot <span class="mono">Alt+L</span> bilingual swap. Never guesses.</td>
+              </tr>
+              <tr>
+                <td><strong>Vanished transcripts</strong></td>
+                <td>Long dictations or flaky networks drop the entire recording after you stop speaking.</td>
+                <td>Continuous local <span class="mono">IndexedDB</span> audio buffer saves chunks as you speak with 1-click retry &amp; download.</td>
+              </tr>
+              <tr>
+                <td><strong>Cloud privacy &amp; lock-in</strong></td>
+                <td>Audio sent to third-party servers plus $82–$144/yr recurring subscriptions or $260 lifetime fees.</td>
+                <td>100% on-device Whisper option + zero-cloud formatting + custom dictionary. Near-zero hosting cost.</td>
+              </tr>
+              <tr>
+                <td><strong>Tap-hell workflow</strong></td>
+                <td>Start/stop button bouncing breaks focus for heavy writers and RSI/carpal tunnel users.</td>
+                <td>Hold <span class="mono">Space</span> (or mouse) to talk, release to format &amp; save locally.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chrome Extension Companion -->
+    <section class="extension-section" id="extension">
+      <div class="container extension-grid">
+        <div class="extension-copy">
+          <h2>Ready-to-load Chrome Extension included</h2>
+          <p class="section-sub">
+            The web studio is your live demo and vault. The companion <strong>Manifest V3 extension</strong> in
+            <code class="mono-pill">verbalock/extension/</code> inserts language-locked text directly into Gmail,
+            Google Docs, Slack, ChatGPT, and any text box—just like Voicy's extension, without auto-detect glitches.
+          </p>
+          <ol class="steps-list">
+            <li>Open <code class="mono-pill">chrome://extensions</code> in Chrome or Arc.</li>
+            <li>Enable <strong>Developer mode</strong> in the top-right corner.</li>
+            <li>Click <strong>Load unpacked</strong> and select the <code class="mono-pill">verbalock/extension</code> folder.</li>
+            <li>Pin VerbaLock and use <code class="mono-pill">Alt+Shift+D</code> to open dictation or <code class="mono-pill">Alt+Shift+L</code> to swap languages.</li>
+          </ol>
+        </div>
+
+        <div class="extension-preview" aria-label="Chrome extension feature checklist">
+          <div class="ext-mock-bar mono">
+            <span>VERBALOCK · MV3</span>
+            <span>SK ⇄ EN</span>
+          </div>
+          <div class="ext-mock-body">
+            <div class="ext-row">
+              <span class="ext-label">Active text-field injection</span>
+              <span class="ext-state mono">READY</span>
+            </div>
+            <div class="ext-row">
+              <span class="ext-label">Global language-swap hotkey</span>
+              <span class="ext-state mono">Alt+Shift+L</span>
+            </div>
+            <div class="ext-row">
+              <span class="ext-label">Contenteditable &amp; input support</span>
+              <span class="ext-state mono">GMAIL · SLACK · AI</span>
+            </div>
+            <div class="ext-row">
+              <span class="ext-label">Local dictionary sync</span>
+              <span class="ext-state mono">CHROME STORAGE</span>
+            </div>
+            <div class="ext-row">
+              <span class="ext-label">External tracking / analytics</span>
+              <span class="ext-state mono">NONE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest Pricing Concept -->
+    <section class="pricing-section" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Suggested monetization model</h2>
+            <p class="section-sub">
+              Concept pricing designed to undercut Voicy ($260 lifetime) and Wispr Flow ($144/yr) while staying profitable with zero server costs.
+            </p>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="price-top">
+              <h3>Free Core</h3>
+              <p class="price-amount">$0 <span class="mono">/ forever</span></p>
+            </div>
+            <p class="price-desc">Web studio + open basic extension for everyday dictation.</p>
+            <ul class="price-list">
+              <li>Hard language lock (27 languages)</li>
+              <li>2-slot bilingual swap (<span class="mono">Alt+L</span>)</li>
+              <li>Local Whisper &amp; Browser Live modes</li>
+              <li>Local audio safety vault (last 10 clips)</li>
+            </ul>
+          </article>
+
+          <article class="price-card featured">
+            <div class="price-top">
+              <h3>Pro Lifetime</h3>
+              <p class="price-amount">$29 <span class="mono">/ one-time</span></p>
+            </div>
+            <p class="price-desc">Apple Pay, Google Pay, PayPal, or card—auto-unlocks with zero password or license key.</p>
+            <ul class="price-list">
+              <li>Unlimited Audio Safety Vault + batch export</li>
+              <li>Instant email-only restore on any browser</li>
+              <li>Custom team/industry dictionary packs</li>
+              <li>Priority high-accuracy local Whisper models</li>
+            </ul>
+            <div class="price-cta-stack">
+              <button type="button" class="btn-primary btn-full" id="btn-pricing-buy-pro">Unlock Pro — $29 once</button>
+              <button type="button" class="btn-ghost btn-full" id="btn-pricing-restore">Already bought? Restore by email</button>
+            </div>
+          </article>
+
+          <article class="price-card">
+            <div class="price-top">
+              <h3>Competitor Benchmark</h3>
+              <p class="price-amount">$82–$260</p>
+            </div>
+            <p class="price-desc">What verified users currently pay elsewhere:</p>
+            <ul class="price-list">
+              <li>Voicy: $8.49/mo · $82/yr · $260 lifetime</li>
+              <li>Wispr Flow: ~$144/yr subscription</li>
+              <li>Voibe: $199 lifetime (Mac/Win)</li>
+              <li>VoiceInk: $39.99 one-time (Mac only)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">VerbaLock</span>
+      </div>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy Policy</a>
+        <span class="sep">·</span>
+        <span class="footer-note">Working MVP name · 100% local-first architecture</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Pro Checkout & Passwordless Email Restore Modal -->
+  <div class="modal-backdrop" id="pro-modal" role="dialog" aria-modal="true" aria-labelledby="pro-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker mono">VERBALOCK PRO · ONE-TIME</p>
+          <h2 id="pro-modal-title">Unlock once. Keep forever.</h2>
+        </div>
+        <button type="button" class="modal-close" id="btn-close-pro" aria-label="Close modal">×</button>
+      </div>
+
+      <p class="modal-mode-note" id="pro-mode-note">
+        No account or license key needed. Pay with Apple Pay, Google Pay, PayPal, or card—Pro unlocks automatically.
+      </p>
+
+      <div class="modal-active-panel" id="pro-active-panel" hidden>
+        <div class="pro-active-badge mono" id="pro-active-badge">PRO ACTIVE</div>
+        <p class="pro-active-email" id="pro-active-email"></p>
+        <p class="modal-fine">Unlimited Audio Vault and batch export are unlocked in this browser.</p>
+        <button type="button" class="btn-ghost" id="btn-deactivate-pro">Sign out / reset local status</button>
+      </div>
+
+      <div id="pro-checkout-panel">
+        <div class="modal-price-row">
+          <div>
+            <strong>Pro Lifetime</strong>
+            <p class="modal-fine">Unlimited Vault · Batch .md export · Email restore</p>
+          </div>
+          <span class="modal-price mono">$29</span>
+        </div>
+
+        <label class="modal-label" for="pro-email-input">Receipt email (optional for checkout, used for instant restore)</label>
+        <input
+          type="email"
+          id="pro-email-input"
+          class="modal-input"
+          placeholder="you@domain.com"
+          autocomplete="email"
+        />
+
+        <div class="modal-actions">
+          <button type="button" class="btn-accent btn-full" id="btn-launch-checkout">
+            Continue to checkout — $29 once
+          </button>
+          <button type="button" class="btn-secondary btn-full" id="btn-restore-email">
+            Already bought? Restore with email
+          </button>
+        </div>
+
+        <p class="modal-status" id="pro-modal-status" role="status" aria-live="polite"></p>
+
+        <p class="modal-fine center">
+          Checkout powered by Paddle (Merchant of Record) — automatic local currency &amp; tax. Zero recurring charges.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
