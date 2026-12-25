@@ -30,9 +30,10 @@ import {
 } from './billing.js';
 
 const STORAGE_KEYS = {
-  slotA: 'verbalock_slot_a',
-  slotB: 'verbalock_slot_b',
-  activeSlot: 'verbalock_active_slot',
+  slotA: 'verbalock_slot_a_v2',
+  slotB: 'verbalock_slot_b_v2',
+  slotBPicked: 'verbalock_slot_b_picked_v2',
+  activeSlot: 'verbalock_active_slot_v2',
   engine: 'verbalock_engine',
   mode: 'verbalock_mode',
   dictionary: 'verbalock_dictionary',
@@ -42,9 +43,13 @@ const STORAGE_KEYS = {
 const whisperEngine = new LocalWhisperEngine();
 
 const state = {
-  slotA: localStorage.getItem(STORAGE_KEYS.slotA) || 'sk-SK',
-  slotB: localStorage.getItem(STORAGE_KEYS.slotB) || 'en-US',
+  slotA: localStorage.getItem(STORAGE_KEYS.slotA) || 'en-US',
+  slotB: localStorage.getItem(STORAGE_KEYS.slotB) || 'es-ES',
+  slotBPicked: localStorage.getItem(STORAGE_KEYS.slotBPicked) === 'true',
   activeSlot: localStorage.getItem(STORAGE_KEYS.activeSlot) || 'a',
+  rollerTimer: null,
+  rollerIndex: 0,
+  rollerPaused: false,
   engine: localStorage.getItem(STORAGE_KEYS.engine) || 'whisper',
   mode: localStorage.getItem(STORAGE_KEYS.mode) || 'raw',
   stripFillers: localStorage.getItem(STORAGE_KEYS.stripFillers) !== 'false',
@@ -77,6 +82,7 @@ const els = {
   slotACode: document.getElementById('slot-a-code'),
   slotBLabel: document.getElementById('slot-b-label'),
   slotBCode: document.getElementById('slot-b-code'),
+  slotBRoller: document.getElementById('slot-b-roller'),
   selectA: document.getElementById('select-lang-a'),
   selectB: document.getElementById('select-lang-b'),
   btnSwap: document.getElementById('btn-swap-lang'),
@@ -199,6 +205,82 @@ function populateLanguageSelects() {
   els.selectB.value = state.slotB;
 }
 
+function getRollerLanguages() {
+  return LANGUAGES.filter((lang) => lang.bcp47 !== state.slotA);
+}
+
+function setSlotBDisplay(lang, animate = false) {
+  const roller = els.slotBRoller;
+  if (!roller) return;
+  const current = roller.querySelector('.lang-roller-item.is-current');
+
+  if (!animate || !current) {
+    roller.innerHTML = '';
+    const item = document.createElement('span');
+    item.className = 'lang-roller-item is-current';
+    item.id = 'slot-b-item';
+    item.innerHTML = `<span class="slot-label" id="slot-b-label">${escapeHtml(lang.native)}</span><span class="slot-code mono" id="slot-b-code">${escapeHtml(lang.bcp47)}</span>`;
+    roller.appendChild(item);
+    return;
+  }
+
+  const next = document.createElement('span');
+  next.className = 'lang-roller-item entering';
+  next.innerHTML = `<span class="slot-label">${escapeHtml(lang.native)}</span><span class="slot-code mono">${escapeHtml(lang.bcp47)}</span>`;
+  roller.appendChild(next);
+
+  // Trigger smooth vertical roll on next frame
+  requestAnimationFrame(() => {
+    current.classList.remove('is-current');
+    current.classList.add('exiting');
+    next.classList.remove('entering');
+    next.classList.add('is-current');
+    next.id = 'slot-b-item';
+  });
+
+  setTimeout(() => {
+    current.remove();
+  }, 560);
+}
+
+function stopLanguageRoller() {
+  if (state.rollerTimer) {
+    clearInterval(state.rollerTimer);
+    state.rollerTimer = null;
+  }
+}
+
+function startLanguageRoller() {
+  stopLanguageRoller();
+  if (state.slotBPicked || state.activeSlot === 'b') return;
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+  const list = getRollerLanguages();
+  if (list.length < 2) return;
+  const currentIdx = list.findIndex((l) => l.bcp47 === state.slotB);
+  state.rollerIndex = currentIdx >= 0 ? currentIdx : 0;
+
+  state.rollerTimer = setInterval(() => {
+    if (state.rollerPaused || state.slotBPicked || state.activeSlot === 'b' || document.hidden) return;
+    const pool = getRollerLanguages();
+    if (pool.length < 2) return;
+    state.rollerIndex = (state.rollerIndex + 1) % pool.length;
+    const nextLang = pool[state.rollerIndex];
+    state.slotB = nextLang.bcp47;
+    els.selectB.value = nextLang.bcp47;
+    setSlotBDisplay(nextLang, true);
+  }, 2200);
+}
+
+function lockSlotB(code = state.slotB) {
+  state.slotB = code;
+  state.slotBPicked = true;
+  localStorage.setItem(STORAGE_KEYS.slotB, code);
+  localStorage.setItem(STORAGE_KEYS.slotBPicked, 'true');
+  els.selectB.value = code;
+  stopLanguageRoller();
+}
+
 function renderLanguageState() {
   const langA = getLanguageByCode(state.slotA);
   const langB = getLanguageByCode(state.slotB);
@@ -206,8 +288,7 @@ function renderLanguageState() {
 
   els.slotALabel.textContent = langA.label;
   els.slotACode.textContent = langA.bcp47;
-  els.slotBLabel.textContent = langB.label;
-  els.slotBCode.textContent = langB.bcp47;
+  setSlotBDisplay(langB, false);
 
   const isA = state.activeSlot === 'a';
   els.btnSelectA.classList.toggle('active', isA);
@@ -794,6 +875,9 @@ function downloadFile(filename, content, mimeType) {
 }
 
 function swapLanguages() {
+  if (!state.slotBPicked && state.activeSlot === 'a') {
+    lockSlotB(state.slotB);
+  }
   state.activeSlot = state.activeSlot === 'a' ? 'b' : 'a';
   localStorage.setItem(STORAGE_KEYS.activeSlot, state.activeSlot);
   renderLanguageState();
@@ -1176,6 +1260,7 @@ async function init() {
   renderProState();
   drawIdleWaveform();
   bindEvents();
+  startLanguageRoller();
   await renderVault();
   state.pro = await refreshProToken();
   renderProState();

@@ -62,11 +62,11 @@
           <!-- Row 1: Hard Language Lock & Bilingual Swap -->
           <div class="instrument-bar">
             <div class="lang-lock-group">
-              <div class="lang-slot" data-slot="a" id="lang-slot-a">
+              <div class="lang-slot active-slot" data-slot="a" id="lang-slot-a">
                 <button type="button" class="slot-activate active" id="btn-select-slot-a" aria-pressed="true">
                   <span class="slot-key mono">A</span>
-                  <span class="slot-label" id="slot-a-label">Slovak</span>
-                  <span class="slot-code mono" id="slot-a-code">sk-SK</span>
+                  <span class="slot-label" id="slot-a-label">English (US)</span>
+                  <span class="slot-code mono" id="slot-a-code">en-US</span>
                 </button>
                 <select class="slot-select" id="select-lang-a" aria-label="Primary locked language"></select>
               </div>
@@ -88,10 +88,20 @@
               </button>
 
               <div class="lang-slot" data-slot="b" id="lang-slot-b">
-                <button type="button" class="slot-activate" id="btn-select-slot-b" aria-pressed="false">
+                <button
+                  type="button"
+                  class="slot-activate slot-roller-btn"
+                  id="btn-select-slot-b"
+                  aria-pressed="false"
+                  title="Click to lock this language, or pick any from the dropdown"
+                >
                   <span class="slot-key mono">B</span>
-                  <span class="slot-label" id="slot-b-label">English (US)</span>
-                  <span class="slot-code mono" id="slot-b-code">en-US</span>
+                  <span class="lang-roller" id="slot-b-roller">
+                    <span class="lang-roller-item is-current" id="slot-b-item">
+                      <span class="slot-label" id="slot-b-label">Español</span>
+                      <span class="slot-code mono" id="slot-b-code">es-ES</span>
+                    </span>
+                  </span>
                 </button>
                 <select class="slot-select" id="select-lang-b" aria-label="Secondary locked language"></select>
               </div>
@@ -102,7 +112,7 @@
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
               </svg>
-              <span class="mono" id="lock-indicator-text">LOCKED: sk-SK</span>
+              <span class="mono" id="lock-indicator-text">LOCKED: en-US</span>
             </div>
           </div>
 

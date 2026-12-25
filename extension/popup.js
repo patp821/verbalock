@@ -23,8 +23,8 @@ const els = {
 const STUDIO_URL = 'https://patp821.github.io/verbalock/';
 
 const state = {
-  slotA: 'sk-SK',
-  slotB: 'en-US',
+  slotA: 'en-US',
+  slotB: 'es-ES',
   activeSlot: 'a',
   mode: 'raw',
   stripFillers: true,

@@ -1,6 +1,6 @@
 const DEFAULTS = {
-  slotA: 'sk-SK',
-  slotB: 'en-US',
+  slotA: 'en-US',
+  slotB: 'es-ES',
   activeSlot: 'a',
   mode: 'raw',
   stripFillers: true
