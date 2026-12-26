@@ -4,8 +4,8 @@
  */
 
 export const DEFAULT_DICTIONARY = [
-  { from: 'voice keep', to: 'VoiceKeep' },
-  { from: 'voicekeep', to: 'VoiceKeep' },
+  { from: 'steady voice', to: 'SteadyVoice' },
+  { from: 'steadyvoice', to: 'SteadyVoice' },
   { from: 'whisper', to: 'Whisper' },
   { from: 'github', to: 'GitHub' },
   { from: 'api key', to: 'API key' }

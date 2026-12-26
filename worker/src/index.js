@@ -1,5 +1,5 @@
 /**
- * VoiceKeep Billing Worker (Cloudflare Workers — free tier friendly, zero npm deps).
+ * SteadyVoice Billing Worker (Cloudflare Workers — free tier friendly, zero npm deps).
  *
  * Endpoints:
  *   POST /webhook/paddle        — Verifies Paddle-Signature (HMAC-SHA256, constant-time)
@@ -24,7 +24,7 @@ export default {
 
     try {
       if (url.pathname === '/health' && request.method === 'GET') {
-        return jsonResponse({ ok: true, service: 'voicekeep-billing' }, 200, corsHeaders);
+        return jsonResponse({ ok: true, service: 'steadyvoice-billing' }, 200, corsHeaders);
       }
 
       if (url.pathname === '/webhook/paddle' && request.method === 'POST') {

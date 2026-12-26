@@ -1,4 +1,4 @@
-# VoiceKeep
+# SteadyVoice
 
 Language-locked, local-first dictation built directly from verified 2–3 star complaints about Voicy and competing voice-to-text tools.
 
@@ -30,7 +30,7 @@ Then open `http://localhost:4173` in a modern browser.
 1. Open `chrome://extensions`
 2. Enable **Developer mode**
 3. Click **Load unpacked** and select `/home/antigravity/verbalock/extension`
-4. Pin **VoiceKeep** and test `Alt+Shift+L` (swap language) or `Alt+Shift+D` (open popup)
+4. Pin **SteadyVoice** and test `Alt+Shift+L` (swap language) or `Alt+Shift+D` (open popup)
 
 ## Suggested Next Steps to Launch & Monetize
 

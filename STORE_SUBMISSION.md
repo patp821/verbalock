@@ -1,6 +1,6 @@
-# VoiceKeep — Chrome Web Store & Microsoft Edge Add-ons Submission Kit
+# SteadyVoice — Chrome Web Store & Microsoft Edge Add-ons Submission Kit
 
-Everything you need to copy-paste when submitting **[voicekeep-extension.zip](./voicekeep-extension.zip)** to both stores.
+Everything you need to copy-paste when submitting **[steadyvoice-extension.zip](./steadyvoice-extension.zip)** to both stores.
 
 ---
 
@@ -23,16 +23,16 @@ All images are **24-bit RGB PNG (no alpha channel)** at the exact pixel dimensio
 | `promo-tile-marquee.png` | `1400×560` | Chrome Marquee Promo Tile *(optional featured banner)* |
 | `edge-logo-300.png` | `300×300` | Microsoft Edge Add-ons Store Logo |
 
-*(Extension icons `16×16`, `48×48`, and `128×128` are already inside `voicekeep-extension.zip`.)*
+*(Extension icons `16×16`, `48×48`, and `128×128` are already inside `steadyvoice-extension.zip`.)*
 
 ---
 
 ## Listing Details (Copy-Paste)
 
-- **Package file:** `voicekeep-extension.zip`
-- **Title (37/75 chars):**
+- **Package file:** `steadyvoice-extension.zip`
+- **Title (39/75 chars):**
   ```
-  VoiceKeep — Language-Locked Dictation
+  SteadyVoice — Language-Locked Dictation
   ```
 - **Short Summary / Description (119/132 chars):**
   ```
@@ -56,17 +56,17 @@ All images are **24-bit RGB PNG (no alpha channel)** at the exact pixel dimensio
 ```
 Dictate in your language—not the one auto-detect guesses.
 
-VoiceKeep is a clean, lightweight voice typing and multilingual dictation extension built for people tired of apps randomly switching languages, losing long recordings, or forcing $82–$144/year subscriptions.
+SteadyVoice is a clean, lightweight voice typing and multilingual dictation extension built for people tired of apps randomly switching languages, losing long recordings, or forcing $82–$144/year subscriptions.
 
 KEY FEATURES
 • Hard Language Lock (27 Languages): Explicitly lock your BCP-47 language tag (English, Spanish, French, German, Slovak, Czech, Polish, Italian, Portuguese, Dutch, Ukrainian, Japanese, Korean, Chinese, Arabic, Hindi, and more). No auto-detect misfires.
 • 2-Slot Bilingual Swap: Keep your two favorite languages ready and swap instantly with Alt+Shift+L. The toolbar badge always shows your active language.
 • Local Formatting Modes: Clean up transcripts into Raw, Email, Bullet Notes, or AI Prompt format directly in your browser—no cloud LLM calls.
 • One-Click Text Injection: Insert dictated text straight into focused inputs, textareas, Gmail, Slack, Google Docs, Notion, or ChatGPT (with automatic clipboard fallback on restricted pages).
-• Honest Privacy Architecture: The popup clearly discloses that Browser Live dictation uses Chrome's built-in SpeechRecognition API. Need 100% on-device offline Whisper transcription and the IndexedDB Audio Safety Vault? Open the companion VoiceKeep Web Studio in one click.
+• Honest Privacy Architecture: The popup clearly discloses that Browser Live dictation uses Chrome's built-in SpeechRecognition API. Need 100% on-device offline Whisper transcription and the IndexedDB Audio Safety Vault? Open the companion SteadyVoice Web Studio in one click.
 
 KEYBOARD SHORTCUTS
-• Alt+Shift+D — Open VoiceKeep dictation popup
+• Alt+Shift+D — Open SteadyVoice dictation popup
 • Alt+Shift+L — Swap between locked Language Slot A and Slot B
 
 PRIVACY
@@ -85,7 +85,7 @@ Free core extension with no subscription required. Optional $29 one-time Pro (v1
 
 ### Single Purpose Description
 ```
-VoiceKeep provides language-locked voice dictation and local text formatting so users can speak in a chosen language and insert the resulting text into the currently focused field on a web page.
+SteadyVoice provides language-locked voice dictation and local text formatting so users can speak in a chosen language and insert the resulting text into the currently focused field on a web page.
 ```
 
 ### Permission Justifications
@@ -104,14 +104,14 @@ VoiceKeep provides language-locked voice dictation and local text formatting so 
 
 ### Remote Code Checkbox
 - Select: **No, I am not using remote code.**
-  *(All extension JS, CSS, and HTML are bundled inside `voicekeep-extension.zip`.)*
+  *(All extension JS, CSS, and HTML are bundled inside `steadyvoice-extension.zip`.)*
 
 ### Data Usage Checkboxes
 - **Do you collect or transmit any user data?**
-  - **VoiceKeep itself collects ZERO data** (no accounts, no analytics, no telemetry, no remote server uploads).
+  - **SteadyVoice itself collects ZERO data** (no accounts, no analytics, no telemetry, no remote server uploads).
   - Be transparent in the **Reviewer Notes** box (if shown):
     ```
-    The extension popup uses the browser's built-in SpeechRecognition API (webkitSpeechRecognition) with an explicit BCP-47 language tag. VoiceKeep does not operate a backend server or transmit user audio/text to developer-owned servers. All settings stay in chrome.storage.local, and content.js is injected only on user click ("Insert into page").
+    The extension popup uses the browser's built-in SpeechRecognition API (webkitSpeechRecognition) with an explicit BCP-47 language tag. SteadyVoice does not operate a backend server or transmit user audio/text to developer-owned servers. All settings stay in chrome.storage.local, and content.js is injected only on user click ("Insert into page").
     ```
 - **Certifications:** Check all 3 boxes:
   - Do not sell or transfer user data to third parties outside approved use cases.
@@ -121,9 +121,9 @@ VoiceKeep provides language-locked voice dictation and local text formatting so 
 ---
 
 ## Microsoft Edge Add-ons Notes
-- Upload the **exact same `voicekeep-extension.zip`** and the same 4 screenshots + `edge-logo-300.png` (`300×300`).
+- Upload the **exact same `steadyvoice-extension.zip`** and the same 4 screenshots + `edge-logo-300.png` (`300×300`).
 - Copy-paste the exact same Title, Short Description, Full Description, and Privacy Policy URL above.
 - **Test notes for reviewers:**
   ```
-  Click the VoiceKeep toolbar icon (or press Alt+Shift+D). Use Slot A/B to choose a locked language (Alt+Shift+L swaps them and updates the toolbar badge). Speak into the microphone, optionally pick Email/Bullets/Prompt formatting, then click "Insert into page" to insert text into a focused input/textarea.
+  Click the SteadyVoice toolbar icon (or press Alt+Shift+D). Use Slot A/B to choose a locked language (Alt+Shift+L swaps them and updates the toolbar badge). Speak into the microphone, optionally pick Email/Bullets/Prompt formatting, then click "Insert into page" to insert text into a focused input/textarea.
   ```
