@@ -1,6 +1,6 @@
 import { BILLING_CONFIG, isLiveBillingConfigured, isPayPalActive } from './config.js';
 
-const PRO_STORAGE_KEY = 'steadyvoice_pro_state_v1';
+const PRO_STORAGE_KEY = 'voicekeep_pro_state_v1';
 const PADDLE_SCRIPT_URL = 'https://cdn.paddle.com/paddle/v2/paddle.js';
 
 let paddlePromise = null;
@@ -40,7 +40,7 @@ export function clearProState() {
 
 /**
  * Checks URL params after PayPal redirects back to `?unlocked=1`, unlocks
- * SteadyVoice Pro v1 locally, and tidies up the address bar.
+ * VoiceKeep Pro v1 locally, and tidies up the address bar.
  */
 export function checkUnlockRedirect() {
   try {
@@ -74,7 +74,7 @@ export function launchPayPalCheckout(email = '') {
   const cleaned = (email || '').trim().toLowerCase();
   if (cleaned && cleaned.includes('@')) {
     try {
-      sessionStorage.setItem('steadyvoice_pending_email', cleaned);
+      sessionStorage.setItem('voicekeep_pending_email', cleaned);
     } catch {
       // Ignore storage errors
     }

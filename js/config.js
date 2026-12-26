@@ -1,5 +1,5 @@
 /**
- * Single configuration file for SteadyVoice Pro (v1 — One-Time, $29).
+ * Single configuration file for VoiceKeep Pro (v1 — One-Time, $29).
  *
  * Currently wired to your live PayPal Business Payment Link so buyers can
  * pay with PayPal, Venmo, or card — zero monthly subscriptions, zero server bill.
@@ -8,7 +8,7 @@ export const BILLING_CONFIG = {
   // 'paypal' (active live payment link) or 'paddle' (optional future upgrade with webhook auto-verify)
   billingProvider: 'paypal',
 
-  // Live PayPal Business Payment Link ($29 one-time for SteadyVoice Pro v1)
+  // Live PayPal Business Payment Link ($29 one-time for VoiceKeep Pro v1)
   paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/2JF4ME63LGEFJ',
 
   // Optional future Paddle Billing v2 settings (unused while billingProvider === 'paypal')
@@ -17,7 +17,7 @@ export const BILLING_CONFIG = {
   paddlePriceId: '',
   apiBaseUrl: '',
 
-  // Hosted URL of the SteadyVoice web studio (used by the Chrome extension)
+  // Hosted URL of the VoiceKeep web studio (used by the Chrome extension)
   hostedStudioUrl: 'https://patp821.github.io/verbalock/',
 
   // Display price shown inside the UI
