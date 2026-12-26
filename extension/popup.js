@@ -11,6 +11,8 @@ const els = {
   btnRec: document.getElementById('btn-rec'),
   recLabel: document.getElementById('rec-label'),
   timer: document.getElementById('timer'),
+  permBanner: document.getElementById('perm-banner'),
+  btnEnableMic: document.getElementById('btn-enable-mic'),
   status: document.getElementById('status'),
   modes: Array.from(document.querySelectorAll('.mode-btn')),
   output: document.getElementById('output'),
@@ -86,7 +88,27 @@ function applyFormat() {
   });
 }
 
-function stopDictation() {
+function openPermissionPage() {
+  if (chrome?.tabs?.create && chrome?.runtime?.getURL) {
+    chrome.tabs.create({ url: chrome.runtime.getURL('permission.html') });
+  }
+}
+
+async function getMicPermissionState() {
+  try {
+    if (!navigator.permissions?.query) return 'unknown';
+    const res = await navigator.permissions.query({ name: 'microphone' });
+    return res.state || 'unknown';
+  } catch {
+    return 'unknown';
+  }
+}
+
+function setPermBannerVisible(visible) {
+  if (els.permBanner) els.permBanner.hidden = !visible;
+}
+
+function stopDictation(statusOverride = '') {
   state.recording = false;
   clearInterval(state.timerId);
   if (state.recognition) {
@@ -100,15 +122,31 @@ function stopDictation() {
   }
   els.btnRec.classList.remove('recording');
   els.recLabel.textContent = 'Start Dictation';
-  els.status.textContent = 'Stopped. Click Insert into page or Copy.';
+  els.status.textContent = statusOverride || 'Stopped. Click Insert into page or Copy.';
 }
 
-function startDictation() {
+async function startDictation() {
   const Ctor = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!Ctor) {
     els.status.textContent = 'SpeechRecognition unavailable here. Open the VoiceKeep web studio for local Whisper.';
     return;
   }
+
+  // Chrome popups cannot show the mic permission prompt — route to permission.html once.
+  const perm = await getMicPermissionState();
+  if (perm === 'prompt' || perm === 'denied') {
+    setPermBannerVisible(true);
+    els.status.textContent =
+      perm === 'denied'
+        ? 'Microphone blocked for VoiceKeep. Click "Allow Microphone →" to fix it.'
+        : 'One-time setup: opening a tab so Chrome can ask for microphone access…';
+    if (perm === 'prompt') {
+      openPermissionPage();
+    }
+    return;
+  }
+
+  setPermBannerVisible(false);
   const current = activeLang();
   const base = state.rawTranscript.trim();
   let committed = '';
@@ -136,7 +174,16 @@ function startDictation() {
 
   rec.onerror = (e) => {
     if (e.error === 'no-speech' || e.error === 'aborted') return;
-    els.status.textContent = `Mic/speech error: ${e.error}`;
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+      setPermBannerVisible(true);
+      stopDictation('Chrome blocked microphone inside the popup. Click "Allow Microphone →" above once.');
+      return;
+    }
+    if (e.error === 'audio-capture') {
+      stopDictation('No working microphone found. Check your input device and try again.');
+      return;
+    }
+    els.status.textContent = `Speech notice: ${e.error}`;
   };
 
   rec.onend = () => {
@@ -161,7 +208,12 @@ function startDictation() {
   els.btnRec.classList.add('recording');
   els.recLabel.textContent = 'Stop';
   els.status.textContent = `Locked to ${current.label} (${current.bcp47}) — speaking…`;
-  rec.start();
+  try {
+    rec.start();
+  } catch (err) {
+    setPermBannerVisible(true);
+    stopDictation(`Could not start mic (${err?.message || 'permission needed'}). Click "Allow Microphone →" above.`);
+  }
 }
 
 async function insertIntoActiveTab() {
@@ -248,14 +300,19 @@ function bind() {
     els.status.textContent = 'Copied to clipboard.';
   });
   els.btnInsert.addEventListener('click', insertIntoActiveTab);
+  els.btnEnableMic?.addEventListener('click', openPermissionPage);
   els.btnOpenStudio?.addEventListener('click', () => {
     chrome.tabs.create({ url: STUDIO_URL });
   });
 }
 
-chrome.storage.local.get(['slotA', 'slotB', 'activeSlot', 'mode', 'stripFillers'], (stored) => {
+chrome.storage.local.get(['slotA', 'slotB', 'activeSlot', 'mode', 'stripFillers'], async (stored) => {
   Object.assign(state, stored);
   populateSelects();
   render();
   bind();
+  const perm = await getMicPermissionState();
+  if (perm === 'prompt' || perm === 'denied') {
+    setPermBannerVisible(true);
+  }
 });

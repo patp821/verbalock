@@ -69,6 +69,10 @@ textarea {
   margin-bottom: 10px;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .slot-wrap {
   display: flex;
   border: 1px solid var(--line);
@@ -84,6 +88,7 @@ textarea {
   padding: 7px 8px;
   font-size: 12px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -92,11 +97,34 @@ textarea {
   color: #ffffff;
 }
 
-.slot-wrap select {
-  width: 24px;
-  border: 0;
+.select-wrap {
+  position: relative;
+  width: 26px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-left: 1px solid var(--line);
-  background: transparent;
+  background: var(--surface);
+}
+
+.select-wrap:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.select-wrap .caret {
+  font-size: 11px;
+  color: var(--muted);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.select-wrap select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
   cursor: pointer;
 }
 
@@ -153,6 +181,32 @@ textarea {
   color: var(--muted);
   min-width: 42px;
   text-align: right;
+}
+
+.perm-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  background: hsla(10, 72%, 50%, 0.1);
+  border: 1px solid hsla(10, 72%, 50%, 0.25);
+  font-size: 11.5px;
+  color: hsl(10, 68%, 34%);
+}
+
+.perm-btn {
+  flex-shrink: 0;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .status {

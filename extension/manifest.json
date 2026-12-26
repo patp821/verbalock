@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "VoiceKeep — Language-Locked Dictation",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Hard language-locked, local-first dictation with 2-slot bilingual swap and one-click text injection into any web field.",
   "permissions": ["activeTab", "scripting", "storage"],
   "action": {
