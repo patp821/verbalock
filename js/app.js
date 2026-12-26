@@ -1139,13 +1139,17 @@ function renderProState() {
     els.proActiveEmail.textContent = state.pro.email || 'Unlocked on this device';
   }
 
+  const paypalBox = document.getElementById('paypal-embed-box');
   els.proModeNote.classList.remove('preview');
   if (usingPayPal) {
+    if (paypalBox) paypalBox.hidden = false;
+    els.btnLaunchCheckout.hidden = true;
     els.proModeNote.textContent =
-      'Pay safely with PayPal, Venmo, or debit/credit card. No subscription or password—VoiceKeep Pro v1 unlocks right when you return.';
-    els.btnLaunchCheckout.textContent = `Pay ${BILLING_CONFIG.displayPrice} once with PayPal`;
+      'Pay safely with PayPal, Venmo, or debit/credit card. No subscription or password—click "Unlock on this device" (or return automatically) once done.';
     els.btnRestoreEmail.textContent = 'Already paid on PayPal? Unlock on this device';
   } else if (live) {
+    if (paypalBox) paypalBox.hidden = true;
+    els.btnLaunchCheckout.hidden = false;
     els.proModeNote.textContent =
       'No account or license key needed. Pay with Apple Pay, Google Pay, PayPal, or card—Pro unlocks automatically.';
     els.btnLaunchCheckout.textContent = `Continue to checkout — ${BILLING_CONFIG.displayPrice} once`;

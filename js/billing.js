@@ -79,7 +79,13 @@ export function launchPayPalCheckout(email = '') {
       // Ignore storage errors
     }
   }
-  window.location.href = BILLING_CONFIG.paypalPaymentUrl;
+  const form = document.createElement('form');
+  form.method = 'post';
+  form.action = BILLING_CONFIG.paypalPaymentUrl;
+  form.target = '_blank';
+  document.body.appendChild(form);
+  form.submit();
+  form.remove();
 }
 
 /**

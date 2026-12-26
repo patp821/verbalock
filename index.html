@@ -514,9 +514,34 @@
         />
 
         <div class="modal-actions">
-          <button type="button" class="btn-accent btn-full" id="btn-launch-checkout">
-            Pay $29 once with PayPal
+          <div class="paypal-box" id="paypal-embed-box">
+            <form
+              action="https://www.paypal.com/ncp/payment/2JF4ME63LGEFJ"
+              method="post"
+              target="_blank"
+              class="paypal-form"
+            >
+              <input class="pp-2JF4ME63LGEFJ" type="submit" value="Buy Now — $29 once" />
+              <img
+                src="https://www.paypalobjects.com/images/Debit_Credit_APM.svg"
+                alt="Accepted cards and payment methods"
+                class="paypal-cards"
+              />
+              <div class="paypal-powered">
+                Powered by
+                <img
+                  src="https://www.paypalobjects.com/paypal-ui/logos/svg/paypal-wordmark-color.svg"
+                  alt="PayPal"
+                  class="paypal-wordmark"
+                />
+              </div>
+            </form>
+          </div>
+
+          <button type="button" class="btn-accent btn-full" id="btn-launch-checkout" hidden>
+            Continue to checkout — $29 once
           </button>
+
           <button type="button" class="btn-secondary btn-full" id="btn-restore-email">
             Already paid on PayPal? Unlock on this device
           </button>
@@ -525,7 +550,7 @@
         <p class="modal-status" id="pro-modal-status" role="status" aria-live="polite"></p>
 
         <p class="modal-fine center">
-          Checkout processed securely by PayPal Business — accepts PayPal, Venmo &amp; cards. Zero recurring charges.
+          Processed securely by PayPal Business. No account, password, or recurring charges.
         </p>
       </div>
     </div>

@@ -1485,6 +1485,66 @@ h2 {
   color: var(--ink);
 }
 
+/* Official PayPal Business Button Box */
+.paypal-box {
+  padding: 16px 14px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--surface-well);
+}
+
+.paypal-form {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 10px;
+  width: 100%;
+}
+
+.pp-2JF4ME63LGEFJ {
+  width: 100%;
+  min-width: 11.625rem;
+  height: 2.75rem;
+  padding: 0 2rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #ffd140;
+  color: #000000;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  transition: filter 140ms ease, transform 80ms ease;
+}
+
+.pp-2JF4ME63LGEFJ:hover {
+  filter: brightness(0.96);
+}
+
+.pp-2JF4ME63LGEFJ:active {
+  transform: translateY(1px);
+}
+
+.paypal-cards {
+  max-width: 100%;
+  height: auto;
+}
+
+.paypal-powered {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.paypal-wordmark {
+  height: 0.875rem;
+  vertical-align: middle;
+}
+
 /* Toast */
 .toast {
   position: fixed;
