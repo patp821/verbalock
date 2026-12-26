@@ -8,7 +8,7 @@ You get two free URLs immediately:
 - Live demo studio: `https://<your-site>/`
 - Chrome Web Store Privacy Policy URL: `https://<your-site>/privacy.html`
 
-Before publishing, replace the placeholder email inside `privacy.html` and set `STUDIO_URL` in `extension/popup.js` to your live URL.
+Both `voicekeep01@gmail.com` (in `privacy.html`) and `STUDIO_URL` (in `extension/popup.js`) are already configured.
 
 ## 2. Live Billing — PayPal Business (Active)
 Checkout is wired to your PayPal Business Payment Link (`https://www.paypal.com/ncp/payment/2JF4ME63LGEFJ`) for **VoiceKeep Pro (v1 — One-Time, \$29)**.

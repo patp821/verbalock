@@ -5,7 +5,7 @@ Everything you need to copy-paste when submitting **[voicekeep-extension.zip](./
 ---
 
 ## Pre-Submit Check (1 minute)
-1. **Update contact email in [privacy.html](./privacy.html):** Replace the placeholder (`support@yourdomain.com`) with your real support email and push to `main`.
+1. **Contact email live in [privacy.html](./privacy.html):** Updated to `voicekeep01@gmail.com` — ready to submit.
 2. **Pay \$5 once** on Chrome Web Store (requires **2-Step Verification** on your Google account). Edge Add-ons is **\$0**.
 
 ---
