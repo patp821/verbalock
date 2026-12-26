@@ -1,4 +1,4 @@
-import { BILLING_CONFIG, isLiveBillingConfigured } from './config.js';
+import { BILLING_CONFIG, isLiveBillingConfigured, isPayPalActive } from './config.js';
 
 const PRO_STORAGE_KEY = 'voicekeep_pro_state_v1';
 const PADDLE_SCRIPT_URL = 'https://cdn.paddle.com/paddle/v2/paddle.js';
@@ -14,7 +14,7 @@ export function getProState() {
       active: Boolean(parsed?.active),
       email: parsed?.email || '',
       token: parsed?.token || '',
-      mode: parsed?.mode || 'live',
+      mode: parsed?.mode || 'paypal',
       activatedAt: parsed?.activatedAt || null
     };
   } catch {
@@ -27,7 +27,7 @@ export function saveProState(next) {
     active: Boolean(next?.active),
     email: (next?.email || '').trim().toLowerCase(),
     token: next?.token || '',
-    mode: next?.mode || 'live',
+    mode: next?.mode || 'paypal',
     activatedAt: next?.activatedAt || Date.now()
   };
   localStorage.setItem(PRO_STORAGE_KEY, JSON.stringify(normalized));
@@ -39,7 +39,51 @@ export function clearProState() {
 }
 
 /**
- * Lazily loads Paddle Billing v2 JS only when a real client token is configured.
+ * Checks URL params after PayPal redirects back to `?unlocked=1`, unlocks
+ * VoiceKeep Pro v1 locally, and tidies up the address bar.
+ */
+export function checkUnlockRedirect() {
+  try {
+    const url = new URL(window.location.href);
+    const unlocked = url.searchParams.get('unlocked') || url.searchParams.get('unlock');
+    if (unlocked === '1' || unlocked === 'true' || unlocked === 'pro') {
+      const email = (url.searchParams.get('email') || getProState().email || '').trim().toLowerCase();
+      const saved = saveProState({
+        active: true,
+        email,
+        token: 'paypal_redirect_v1',
+        mode: 'paypal'
+      });
+      url.searchParams.delete('unlocked');
+      url.searchParams.delete('unlock');
+      url.searchParams.delete('email');
+      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+      return { unlocked: true, pro: saved };
+    }
+  } catch {
+    // Ignore URL parsing edge cases
+  }
+  return { unlocked: false, pro: getProState() };
+}
+
+/**
+ * Redirects buyer to the live PayPal Business Payment Link (supports PayPal,
+ * Venmo, and cards) and preserves optional receipt email locally.
+ */
+export function launchPayPalCheckout(email = '') {
+  const cleaned = (email || '').trim().toLowerCase();
+  if (cleaned && cleaned.includes('@')) {
+    try {
+      sessionStorage.setItem('voicekeep_pending_email', cleaned);
+    } catch {
+      // Ignore storage errors
+    }
+  }
+  window.location.href = BILLING_CONFIG.paypalPaymentUrl;
+}
+
+/**
+ * Lazily loads Paddle Billing v2 JS only if Paddle mode is enabled later.
  */
 function loadPaddleSdk(onEvent) {
   if (paddlePromise) return paddlePromise;
@@ -83,11 +127,13 @@ function loadPaddleSdk(onEvent) {
   return paddlePromise;
 }
 
-/**
- * Opens Paddle overlay checkout (Apple Pay, Google Pay, PayPal, cards)
- * and automatically unlocks Pro when `checkout.completed` fires.
- */
-export async function launchPaddleCheckout({ email = '', onUnlocked, onStatus, onClose } = {}) {
+export async function launchCheckout({ email = '', onUnlocked, onStatus, onClose } = {}) {
+  if (isPayPalActive()) {
+    onStatus?.('Redirecting to secure PayPal checkout…');
+    launchPayPalCheckout(email);
+    return;
+  }
+
   if (!isLiveBillingConfigured()) {
     throw new Error('PREVIEW_MODE');
   }
@@ -112,9 +158,8 @@ export async function launchPaddleCheckout({ email = '', onUnlocked, onStatus, o
         });
         onUnlocked?.(saved);
       } catch (err) {
-        // Fallback: webhook may land a second later, so prompt email restore
         onStatus?.(
-          `Payment complete! If Pro does not unlock in a moment, enter ${buyerEmail || 'your receipt email'} under "Restore with email". (${err.message})`
+          `Payment complete! If Pro does not unlock in a moment, enter ${buyerEmail || 'your receipt email'} below. (${err.message})`
         );
       }
     } else if (event?.name === 'checkout.closed' && !completedHandlerFired) {
@@ -123,17 +168,8 @@ export async function launchPaddleCheckout({ email = '', onUnlocked, onStatus, o
   });
 
   const checkoutOptions = {
-    settings: {
-      displayMode: 'overlay',
-      theme: 'light',
-      locale: 'en'
-    },
-    items: [
-      {
-        priceId: BILLING_CONFIG.paddlePriceId,
-        quantity: 1
-      }
-    ]
+    settings: { displayMode: 'overlay', theme: 'light', locale: 'en' },
+    items: [{ priceId: BILLING_CONFIG.paddlePriceId, quantity: 1 }]
   };
 
   if (email && email.includes('@')) {
@@ -143,9 +179,6 @@ export async function launchPaddleCheckout({ email = '', onUnlocked, onStatus, o
   paddle.Checkout.open(checkoutOptions);
 }
 
-/**
- * Verifies a freshly completed Paddle transaction via our Cloudflare Worker.
- */
 export async function verifyTransactionWithWorker(transactionId, email = '') {
   const base = BILLING_CONFIG.apiBaseUrl.replace(/\/$/, '');
   const params = new URLSearchParams();
@@ -163,26 +196,27 @@ export async function verifyTransactionWithWorker(transactionId, email = '') {
 }
 
 /**
- * Restores Pro access using ONLY the buyer's receipt email — no password,
- * no license key required.
+ * Restores Pro access locally for PayPal redirect buyers (zero broken server calls)
+ * or verifies remotely via Cloudflare Worker if Paddle mode is active later.
  */
 export async function restoreProByEmail(email) {
   const cleaned = (email || '').trim().toLowerCase();
+
+  if (isPayPalActive()) {
+    return saveProState({
+      active: true,
+      email: cleaned && cleaned.includes('@') ? cleaned : '',
+      token: 'paypal_manual_v1',
+      mode: 'paypal'
+    });
+  }
+
   if (!cleaned || !cleaned.includes('@')) {
     throw new Error('Please enter the email address from your receipt.');
   }
 
   if (!isLiveBillingConfigured()) {
-    // Clearly labeled local preview simulation when no live Paddle Worker is configured
-    if (cleaned.endsWith('@example.com') || cleaned === getProState().email) {
-      return saveProState({
-        active: true,
-        email: cleaned,
-        token: 'preview_demo_token',
-        mode: 'preview'
-      });
-    }
-    throw new Error('Live verification is not connected yet. Use the Preview unlock button below or test with demo@example.com.');
+    throw new Error('Live verification is not connected yet.');
   }
 
   const base = BILLING_CONFIG.apiBaseUrl.replace(/\/$/, '');
@@ -204,12 +238,9 @@ export async function restoreProByEmail(email) {
   });
 }
 
-/**
- * Validates an existing saved Pro token quietly on load (live mode only).
- */
 export async function refreshProToken() {
   const current = getProState();
-  if (!current.active || current.mode !== 'live' || !current.token || !isLiveBillingConfigured()) {
+  if (!current.active || current.mode !== 'live' || !current.token || !BILLING_CONFIG.apiBaseUrl) {
     return current;
   }
   try {
@@ -224,7 +255,7 @@ export async function refreshProToken() {
       return getProState();
     }
   } catch {
-    // Offline-first: keep cached Pro entitlement when user is offline!
+    // Offline-first: keep cached Pro entitlement when offline
   }
   return current;
 }

@@ -19,14 +19,14 @@ import {
   createLockedSpeechSession,
   getSpeechRecognitionCtor
 } from './engines.js';
-import { BILLING_CONFIG, isLiveBillingConfigured } from './config.js';
+import { BILLING_CONFIG, isLiveBillingConfigured, isPayPalActive } from './config.js';
 import {
+  checkUnlockRedirect,
   clearProState,
   getProState,
-  launchPaddleCheckout,
+  launchCheckout,
   refreshProToken,
-  restoreProByEmail,
-  saveProState
+  restoreProByEmail
 } from './billing.js';
 
 const STORAGE_KEYS = {
@@ -1121,35 +1121,35 @@ function setModalStatus(message, tone = 'neutral') {
 
 function renderProState() {
   const isPro = Boolean(state.pro.active);
+  const usingPayPal = isPayPalActive();
   const live = isLiveBillingConfigured();
 
   els.btnOpenPro.classList.toggle('is-pro', isPro);
-  els.btnOpenPro.textContent = isPro
-    ? (state.pro.mode === 'preview' ? 'Pro Preview' : 'Pro Active')
-    : 'Unlock Pro';
+  els.btnOpenPro.textContent = isPro ? 'Pro Active' : 'Unlock Pro';
 
   els.btnPricingBuyPro.textContent = isPro
-    ? 'Pro Unlocked — Manage'
-    : `Unlock Pro — ${BILLING_CONFIG.displayPrice} once`;
+    ? 'Pro v1 Unlocked — Manage'
+    : `Unlock Pro v1 — ${BILLING_CONFIG.displayPrice} once`;
 
   els.proActivePanel.hidden = !isPro;
   els.proCheckoutPanel.hidden = isPro;
 
   if (isPro) {
-    els.proActiveBadge.textContent = state.pro.mode === 'preview' ? 'PRO PREVIEW ACTIVE' : 'PRO LIFETIME ACTIVE';
-    els.proActiveEmail.textContent = state.pro.email || 'Unlocked locally';
+    els.proActiveBadge.textContent = 'PRO V1 ACTIVE';
+    els.proActiveEmail.textContent = state.pro.email || 'Unlocked on this device';
   }
 
-  if (live) {
-    els.proModeNote.classList.remove('preview');
+  els.proModeNote.classList.remove('preview');
+  if (usingPayPal) {
+    els.proModeNote.textContent =
+      'Pay safely with PayPal, Venmo, or debit/credit card. No subscription or password—VoiceKeep Pro v1 unlocks right when you return.';
+    els.btnLaunchCheckout.textContent = `Pay ${BILLING_CONFIG.displayPrice} once with PayPal`;
+    els.btnRestoreEmail.textContent = 'Already paid on PayPal? Unlock on this device';
+  } else if (live) {
     els.proModeNote.textContent =
       'No account or license key needed. Pay with Apple Pay, Google Pay, PayPal, or card—Pro unlocks automatically.';
     els.btnLaunchCheckout.textContent = `Continue to checkout — ${BILLING_CONFIG.displayPrice} once`;
-  } else {
-    els.proModeNote.classList.add('preview');
-    els.proModeNote.textContent =
-      'Preview mode: Paddle keys are not connected in js/config.js yet. Click below to test the exact instant-unlock UX (no real card is charged).';
-    els.btnLaunchCheckout.textContent = `Simulate instant checkout (${BILLING_CONFIG.displayPrice} preview)`;
+    els.btnRestoreEmail.textContent = 'Already bought? Restore with email';
   }
 }
 
@@ -1171,31 +1171,16 @@ function closeProModal() {
 
 async function handleLaunchCheckout() {
   const email = els.proEmailInput.value.trim().toLowerCase();
-
-  if (!isLiveBillingConfigured()) {
-    const demoEmail = email && email.includes('@') ? email : 'demo@example.com';
-    state.pro = saveProState({
-      active: true,
-      email: demoEmail,
-      token: 'preview_demo_token',
-      mode: 'preview'
-    });
-    renderProState();
-    renderVault();
-    showToast(`Pro preview unlocked for ${demoEmail}`);
-    return;
-  }
-
   els.btnLaunchCheckout.disabled = true;
   try {
-    await launchPaddleCheckout({
+    await launchCheckout({
       email,
       onStatus: (msg) => setModalStatus(msg),
       onUnlocked: (pro) => {
         state.pro = pro;
         renderProState();
         renderVault();
-        showToast('Pro unlocked automatically!');
+        showToast('Pro v1 unlocked!');
       },
       onClose: () => {
         els.btnLaunchCheckout.disabled = false;
@@ -1204,7 +1189,6 @@ async function handleLaunchCheckout() {
     });
   } catch (err) {
     setModalStatus(err.message || 'Could not open checkout.', 'error');
-  } finally {
     els.btnLaunchCheckout.disabled = false;
   }
 }
@@ -1212,12 +1196,12 @@ async function handleLaunchCheckout() {
 async function handleRestoreEmail() {
   const email = els.proEmailInput.value.trim();
   els.btnRestoreEmail.disabled = true;
-  setModalStatus('Checking purchase record…');
+  setModalStatus(isPayPalActive() ? 'Unlocking VoiceKeep Pro v1 on this device…' : 'Checking purchase record…');
   try {
     state.pro = await restoreProByEmail(email);
     renderProState();
     renderVault();
-    showToast('Pro restored automatically!');
+    showToast('VoiceKeep Pro v1 unlocked on this device!');
   } catch (err) {
     setModalStatus(err.message || 'Could not restore Pro.', 'error');
   } finally {
@@ -1228,7 +1212,7 @@ async function handleRestoreEmail() {
 async function handleBatchExport() {
   if (!state.pro.active) {
     openProModal();
-    setModalStatus('Batch Markdown export is included with Pro Lifetime ($29 once).');
+    setModalStatus('Batch Markdown export is included with Pro v1 ($29 one-time).');
     return;
   }
 
@@ -1252,6 +1236,9 @@ async function handleBatchExport() {
 }
 
 async function init() {
+  const redirectResult = checkUnlockRedirect();
+  state.pro = redirectResult.pro;
+
   populateLanguageSelects();
   renderLanguageState();
   renderEngineState();
@@ -1262,6 +1249,12 @@ async function init() {
   bindEvents();
   startLanguageRoller();
   await renderVault();
+
+  if (redirectResult.unlocked) {
+    showToast('Thank you! VoiceKeep Pro v1 is unlocked.');
+    setStatus('Payment complete — VoiceKeep Pro v1 (unlimited Vault & batch export) is unlocked in this browser.', 'success');
+  }
+
   state.pro = await refreshProToken();
   renderProState();
 }

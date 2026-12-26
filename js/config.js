@@ -1,35 +1,38 @@
 /**
- * Single configuration file for going live with VoiceKeep Pro ($29 one-time).
+ * Single configuration file for VoiceKeep Pro (v1 — One-Time, $29).
  *
- * Leave these blank while testing locally to use the clearly labeled
- * Preview Checkout flow. Once your Paddle account and Cloudflare Worker are
- * deployed, paste your real values below.
+ * Currently wired to your live PayPal Business Payment Link so buyers can
+ * pay with PayPal, Venmo, or card — zero monthly subscriptions, zero server bill.
  */
 export const BILLING_CONFIG = {
-  // 'sandbox' while testing with Paddle test cards, 'production' when live
+  // 'paypal' (active live payment link) or 'paddle' (optional future upgrade with webhook auto-verify)
+  billingProvider: 'paypal',
+
+  // Live PayPal Business Payment Link ($29 one-time for VoiceKeep Pro v1)
+  paypalPaymentUrl: 'https://www.paypal.com/ncp/payment/2JF4ME63LGEFJ',
+
+  // Optional future Paddle Billing v2 settings (unused while billingProvider === 'paypal')
   paddleEnvironment: 'sandbox',
-
-  // Client-side token from Paddle -> Developer Tools -> Authentication
   paddleClientToken: '',
-
-  // One-time $29 Pro Lifetime price ID (starts with "pri_")
   paddlePriceId: '',
-
-  // Deployed Cloudflare Worker URL (no trailing slash)
-  // Example: 'https://voicekeep-billing.yourname.workers.dev'
   apiBaseUrl: '',
 
-  // Optional hosted URL of your VoiceKeep web studio (used by extension)
+  // Hosted URL of the VoiceKeep web studio (used by the Chrome extension)
   hostedStudioUrl: 'https://patp821.github.io/verbalock/',
 
-  // Display price shown inside the UI (Paddle automatically shows local currency & tax at checkout)
+  // Display price shown inside the UI
   displayPrice: '$29',
 
   // Free tier vault soft cap (Pro unlocks unlimited local recordings + batch export)
   freeVaultLimit: 10
 };
 
+export function isPayPalActive() {
+  return BILLING_CONFIG.billingProvider === 'paypal' && Boolean(BILLING_CONFIG.paypalPaymentUrl);
+}
+
 export function isLiveBillingConfigured() {
+  if (isPayPalActive()) return true;
   return Boolean(
     BILLING_CONFIG.paddleClientToken &&
     BILLING_CONFIG.paddlePriceId &&

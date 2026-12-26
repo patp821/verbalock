@@ -10,14 +10,10 @@ You get two free URLs immediately:
 
 Before publishing, replace the placeholder email inside `privacy.html` and set `STUDIO_URL` in `extension/popup.js` to your live URL.
 
-## 2. Set Up Paddle Billing (\$0/month, 5% + \$0.50 per sale)
-1. Create a **Paddle** account (handles Apple Pay, Google Pay, PayPal, cards, global currencies, sales tax/VAT automatically).
-2. Create one Product: **VoiceKeep Pro Lifetime** — **\$29 one-time**.
-3. Copy:
-   - Your **Client-side token** (`Developer Tools → Authentication`)
-   - Your **Price ID** (`pri_...`)
-   - *(Optional)* An **API Key** for instant pre-webhook checkout verification.
-4. Keep `paddleEnvironment: 'sandbox'` while testing with Paddle test cards, then switch to `'production'` when approved.
+## 2. Live Billing — PayPal Business (Active)
+Checkout is wired to your PayPal Business Payment Link (`https://www.paypal.com/ncp/payment/2JF4ME63LGEFJ`) for **VoiceKeep Pro (v1 — One-Time, \$29)**.
+- In PayPal, confirm the Return URL is set to `https://patp821.github.io/verbalock/?unlocked=1` so buyers auto-unlock when returning from payment.
+- The `worker/` folder remains ready if you ever decide to move to **Paddle + webhook-verified email restore** later.
 
 ## 3. Deploy the Auto-Unlock Cloudflare Worker (\$0/month free tier)
 ```bash

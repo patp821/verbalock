@@ -403,7 +403,7 @@
           <div>
             <h2>Suggested monetization model</h2>
             <p class="section-sub">
-              Concept pricing designed to undercut Voicy ($260 lifetime) and Wispr Flow ($144/yr) while staying profitable with zero server costs.
+              One-time pricing built to undercut Voicy ($260 lifetime) and Wispr Flow ($144/yr) while staying profitable with zero server costs.
             </p>
           </div>
         </div>
@@ -414,7 +414,7 @@
               <h3>Free Core</h3>
               <p class="price-amount">$0 <span class="mono">/ forever</span></p>
             </div>
-            <p class="price-desc">Web studio + open basic extension for everyday dictation.</p>
+            <p class="price-desc">Web studio + Chrome extension for everyday locked dictation.</p>
             <ul class="price-list">
               <li>Hard language lock (27 languages)</li>
               <li>2-slot bilingual swap (<span class="mono">Alt+L</span>)</li>
@@ -425,19 +425,19 @@
 
           <article class="price-card featured">
             <div class="price-top">
-              <h3>Pro Lifetime</h3>
+              <h3>Pro (v1)</h3>
               <p class="price-amount">$29 <span class="mono">/ one-time</span></p>
             </div>
-            <p class="price-desc">Apple Pay, Google Pay, PayPal, or card—auto-unlocks with zero password or license key.</p>
+            <p class="price-desc">No subscription. Keep VoiceKeep v1 with 12 months of updates &amp; bug fixes included.</p>
             <ul class="price-list">
-              <li>Unlimited Audio Safety Vault + batch export</li>
-              <li>Instant email-only restore on any browser</li>
-              <li>Custom team/industry dictionary packs</li>
-              <li>Priority high-accuracy local Whisper models</li>
+              <li>Unlimited Audio Safety Vault</li>
+              <li>Batch Markdown (<span class="mono">.md</span>) export</li>
+              <li>PayPal, Venmo, or debit/credit card</li>
+              <li>Zero recurring bills or surprise fees</li>
             </ul>
             <div class="price-cta-stack">
-              <button type="button" class="btn-primary btn-full" id="btn-pricing-buy-pro">Unlock Pro — $29 once</button>
-              <button type="button" class="btn-ghost btn-full" id="btn-pricing-restore">Already bought? Restore by email</button>
+              <button type="button" class="btn-primary btn-full" id="btn-pricing-buy-pro">Unlock Pro v1 — $29 once</button>
+              <button type="button" class="btn-ghost btn-full" id="btn-pricing-restore">Already paid on PayPal? Unlock here</button>
             </div>
           </article>
 
@@ -473,38 +473,38 @@
     </div>
   </footer>
 
-  <!-- Pro Checkout & Passwordless Email Restore Modal -->
+  <!-- Pro Checkout Modal (PayPal Business one-time payment) -->
   <div class="modal-backdrop" id="pro-modal" role="dialog" aria-modal="true" aria-labelledby="pro-modal-title" hidden>
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <p class="modal-kicker mono">VOICEKEEP PRO · ONE-TIME</p>
-          <h2 id="pro-modal-title">Unlock once. Keep forever.</h2>
+          <p class="modal-kicker mono">VOICEKEEP PRO · V1 ONE-TIME</p>
+          <h2 id="pro-modal-title">Pay once. No subscription.</h2>
         </div>
         <button type="button" class="modal-close" id="btn-close-pro" aria-label="Close modal">×</button>
       </div>
 
       <p class="modal-mode-note" id="pro-mode-note">
-        No account or license key needed. Pay with Apple Pay, Google Pay, PayPal, or card—Pro unlocks automatically.
+        Pay safely with PayPal, Venmo, or debit/credit card. No account or password needed—VoiceKeep Pro v1 unlocks right when you return.
       </p>
 
       <div class="modal-active-panel" id="pro-active-panel" hidden>
-        <div class="pro-active-badge mono" id="pro-active-badge">PRO ACTIVE</div>
+        <div class="pro-active-badge mono" id="pro-active-badge">PRO V1 ACTIVE</div>
         <p class="pro-active-email" id="pro-active-email"></p>
-        <p class="modal-fine">Unlimited Audio Vault and batch export are unlocked in this browser.</p>
-        <button type="button" class="btn-ghost" id="btn-deactivate-pro">Sign out / reset local status</button>
+        <p class="modal-fine">Unlimited Audio Vault and batch Markdown export are unlocked in this browser.</p>
+        <button type="button" class="btn-ghost" id="btn-deactivate-pro">Reset local Pro status</button>
       </div>
 
       <div id="pro-checkout-panel">
         <div class="modal-price-row">
           <div>
-            <strong>Pro Lifetime</strong>
-            <p class="modal-fine">Unlimited Vault · Batch .md export · Email restore</p>
+            <strong>Pro (v1 — One-Time)</strong>
+            <p class="modal-fine">Unlimited Vault · Batch .md export · 12 months of updates</p>
           </div>
           <span class="modal-price mono">$29</span>
         </div>
 
-        <label class="modal-label" for="pro-email-input">Receipt email (optional for checkout, used for instant restore)</label>
+        <label class="modal-label" for="pro-email-input">Optional note / receipt email (kept only on this device)</label>
         <input
           type="email"
           id="pro-email-input"
@@ -515,17 +515,17 @@
 
         <div class="modal-actions">
           <button type="button" class="btn-accent btn-full" id="btn-launch-checkout">
-            Continue to checkout — $29 once
+            Pay $29 once with PayPal
           </button>
           <button type="button" class="btn-secondary btn-full" id="btn-restore-email">
-            Already bought? Restore with email
+            Already paid on PayPal? Unlock on this device
           </button>
         </div>
 
         <p class="modal-status" id="pro-modal-status" role="status" aria-live="polite"></p>
 
         <p class="modal-fine center">
-          Checkout powered by Paddle (Merchant of Record) — automatic local currency &amp; tax. Zero recurring charges.
+          Checkout processed securely by PayPal Business — accepts PayPal, Venmo &amp; cards. Zero recurring charges.
         </p>
       </div>
     </div>

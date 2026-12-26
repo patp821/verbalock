@@ -35,5 +35,5 @@ Then open `http://localhost:4173` in a modern browser.
 ## Suggested Next Steps to Launch & Monetize
 
 1. Bundle local Whisper assets inside the extension or use an offscreen document if you want 100% offline extension transcription (zero CDN dependency).
-2. Add a simple one-time checkout (Lemon Squeezy / Stripe Payment Link) for a `$29` lifetime license unlocking team dictionaries, larger local Whisper models, and unlimited vault export.
+2. Live checkout is wired to **PayPal Business** for a `$29` one-time **Pro (v1)** unlock (unlimited local Vault + batch `.md` export + 12 months of updates).
 3. Publish a tight 15-second demo showing **Slovak dictation staying locked in Slovak** (no auto-detect misfire) + zero-network airplane-mode transcription.
